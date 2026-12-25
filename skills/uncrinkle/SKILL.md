@@ -8,9 +8,9 @@ description: Turn phone photos of paper (documents, receipts, notes, book pages)
 Needs Node.js 22 or newer. Reads JPEG and PNG. Never changes the original photos and uploads nothing.
 
 1. Pick the command.
-   - One photo: `npx -y github:aijacob/uncrinkle page.jpg`
-   - Several photos into one PDF, in the order given: `npx -y github:aijacob/uncrinkle a.jpg b.jpg -o out.pdf`
-   - A folder, sorted by name, into one PDF: `npx -y github:aijacob/uncrinkle ./folder -o out.pdf`. Add `--separate` for one PDF each.
+   - One photo: `npx -y uncrinkle page.jpg`
+   - Several photos into one PDF, in the order given: `npx -y uncrinkle a.jpg b.jpg -o out.pdf`
+   - A folder, sorted by name, into one PDF: `npx -y uncrinkle ./folder -o out.pdf`. Add `--separate` for one PDF each.
 2. Pick a look: `clean` (default), `gray` (best before text recognition), `bw` (smallest), `photo` (flatten only).
 3. Add `--json` and read the result for each file:
    - `pageFound: false` means the whole photo was used. Look at the photo. If a page is visible, find its corners in pixels and rerun with `--corners "x,y x,y x,y x,y"`, clockwise from top left.

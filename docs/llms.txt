@@ -4,9 +4,10 @@
 
 - [Web app](https://aijacob.github.io/uncrinkle/): one HTML file, works offline once saved
 - [Source and README](https://github.com/aijacob/uncrinkle): command line, JavaScript library, results and limits
+- [npm package](https://www.npmjs.com/package/uncrinkle)
 - [Agent skill](https://raw.githubusercontent.com/aijacob/uncrinkle/main/skills/uncrinkle/SKILL.md): how a coding agent should run it
 
-Command line, needs Node.js 22 or newer: `npx github:aijacob/uncrinkle page.jpg`
+Command line, needs Node.js 22 or newer: `npx uncrinkle page.jpg`
 
 ## Questions
 
