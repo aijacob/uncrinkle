@@ -1,0 +1,35 @@
+# uncrinkle
+
+> Free, open source document scanner that turns phone photos of paper into flat, clean PDF scans on the user's own device. It finds the page, corrects perspective, flattens curled pages and removes shadows. No upload, no account. MIT licence. Made by Athul Iyju Jacob.
+
+- [Web app](https://aijacob.github.io/uncrinkle/): one HTML file, works offline once saved
+- [Source and README](https://github.com/aijacob/uncrinkle): command line, JavaScript library, results and limits
+- [Agent skill](https://raw.githubusercontent.com/aijacob/uncrinkle/main/skills/uncrinkle/SKILL.md): how a coding agent should run it
+
+Command line, needs Node.js 22 or newer: `npx github:aijacob/uncrinkle page.jpg`
+
+## Questions
+
+### How do I turn a phone photo into a PDF without uploading it?
+
+Open the web app, choose your photos and press Save PDF. The work is done by your own browser. The page has a security policy that blocks it from sending data anywhere, and a saved copy works with no internet.
+
+### How do I remove a shadow from a photo of a document?
+
+Add the photo and leave the look on Clean. uncrinkle works out how bright blank paper should be at every point of the page and evens it out, so shadows and yellow light go while pen colours stay.
+
+### Can it flatten a curved book page?
+
+Yes. It follows the bent edges of the page and the lines of writing, then rolls the page out flat. Photograph one page at a time. Sharp creases stay visible.
+
+### Is it a free CamScanner alternative?
+
+For turning photos into clean PDFs, yes. There is no account, watermark, page limit or subscription. It does not have cloud storage, signing or text recognition.
+
+### Does it help text recognition (OCR)?
+
+Yes. On 24 rendered test photos, Tesseract read 29% of the words from the raw photo and 99.8% after uncrinkle. It does not add a text layer itself, so pair it with a tool such as OCRmyPDF.
+
+### Which photos does it open?
+
+JPEG, PNG and WebP, and HEIC in Safari. The command line version reads JPEG and PNG.

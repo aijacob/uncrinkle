@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use uncrinkle in your work, please cite it.
+title: "uncrinkle: clean, flat scans from phone photos"
+type: software
+authors:
+  - family-names: Jacob
+    given-names: Athul Iyju
+    website: https://athuliyjujacob.com
+version: 1.0.0
+date-released: 2026-12-25
+license: MIT
+url: https://aijacob.github.io/uncrinkle/
+repository-code: https://github.com/aijacob/uncrinkle
+keywords: [document scanner, page dewarping, shadow removal, perspective correction, photo to PDF]

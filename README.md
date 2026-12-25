@@ -1,52 +1,91 @@
+<h1 align="center">
+  <a href="https://aijacob.github.io/uncrinkle/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo-dark.svg">
+      <img src="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo.svg" alt="uncrinkle: turn phone photos into clean, flat PDF scans" width="380">
+    </picture>
+  </a>
+</h1>
+
+<h3 align="center">Turn crooked phone photos of paper into clean, flat PDF scans.</h3>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo-dark.svg">
-    <img src="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo.svg" alt="uncrinkle" width="380">
-  </picture>
+  <a href="https://github.com/aijacob/uncrinkle/actions/workflows/test.yml"><img src="https://github.com/aijacob/uncrinkle/actions/workflows/test.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f5a4d" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/uploads-none-1f5a4d" alt="Nothing is uploaded">
+  <img src="https://img.shields.io/badge/web_app-one_HTML_file-1f5a4d" alt="The web app is one HTML file">
 </p>
 
-<p align="center"><b>Flat, clean scans from crooked phone photos.</b><br>
-Finds the paper, flattens the curl, takes out the shadow, saves a small PDF.</p>
+<p align="center">
+  <a href="https://aijacob.github.io/uncrinkle/"><b>Open the web app</b></a> &nbsp;|&nbsp;
+  <a href="#use-it">Use it</a> &nbsp;|&nbsp;
+  <a href="#four-looks">Four looks</a> &nbsp;|&nbsp;
+  <a href="#does-it-work">Results</a> &nbsp;|&nbsp;
+  <a href="#how-it-works">How it works</a> &nbsp;|&nbsp;
+  <a href="#questions">Questions</a>
+</p>
 
-<p align="center"><a href="https://aijacob.github.io/uncrinkle/"><b>Open it in your browser</b></a> &nbsp;·&nbsp; <code>npx uncrinkle page.jpg</code></p>
+![Phone photos of a book, a yellow page and a receipt flatten into clean white scans](https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/demo.gif)
 
-![Three phone photos of a book, a yellow page and a receipt flatten into clean white scans](https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/demo.gif)
+**uncrinkle is a free, open source document scanner that runs on your own device.** Give it a photo of a contract, a receipt, handwritten notes or a page from a book. It finds the paper, corrects the angle, flattens the curl, removes the shadow and saves a small PDF.
 
-You photograph a contract, a receipt or a page from a book. It comes out tilted, curled, yellow, and with your own shadow across it. Scanner apps fix that, and many want an account, a subscription or your documents on their server.
-
-uncrinkle does it on your device. No account, no upload, no AI model to download. The whole web app is one HTML file under 400 KB, and its security policy blocks it from sending data anywhere.
+- **Private.** No upload, no account, no watermark. The web app's own security policy blocks it from sending data anywhere.
+- **Small.** One HTML file under 400 KB. There is no AI model to download, and a saved copy works offline.
+- **Flattens curled pages,** not only tilted ones, so book pages come out straight.
+- **Three ways to use it:** in the browser, in a terminal or from your own JavaScript.
 
 ## Use it
 
-**In the browser.** Open [aijacob.github.io/uncrinkle](https://aijacob.github.io/uncrinkle/) on a phone or computer and add photos. To keep a copy that works offline, save [`docs/index.html`](docs/index.html) and double-click it.
+### In the browser
 
-**In a terminal.** Needs Node.js 22 or newer.
+Open **[aijacob.github.io/uncrinkle](https://aijacob.github.io/uncrinkle/)** on a phone or computer, add your photos and press Save PDF. To keep a copy that works offline, download [`docs/index.html`](docs/index.html) and double-click it.
+
+### In a terminal
+
+Needs [Node.js](https://nodejs.org) 22 or newer. Install it once:
 
 ```bash
-npx uncrinkle page.jpg                   # makes page.pdf
-npx uncrinkle 1.jpg 2.jpg -o notes.pdf   # several photos, one PDF
-npx uncrinkle ./receipts --separate      # one PDF for each photo in a folder
-npx uncrinkle page.jpg --look bw         # black and white, smallest file
+npm install -g github:aijacob/uncrinkle
 ```
 
-**In your code.**
+Then:
+
+```bash
+uncrinkle page.jpg                   # makes page.pdf
+uncrinkle 1.jpg 2.jpg -o notes.pdf   # several photos, one PDF
+uncrinkle ./receipts --separate      # one PDF for each photo in a folder
+uncrinkle page.jpg --look bw         # black and white, smallest file
+```
+
+`uncrinkle --help` lists the rest. Your photos are never changed, and existing files are kept unless you add `--force`.
+
+### In your code
+
+```bash
+npm install github:aijacob/uncrinkle
+```
 
 ```js
+import { readFile, writeFile } from 'node:fs/promises';
 import { uncrinkle, encodePage, writePdf } from 'uncrinkle';
 import { decodeImage, encodeJpeg } from 'uncrinkle/node';
 
 const { img, focal } = decodeImage(await readFile('page.jpg'));
-const { image, info } = uncrinkle(img, { look: 'clean', focal });
-const pdf = writePdf([await encodePage(image, { jpeg: encodeJpeg })]);
+const { image } = uncrinkle(img, { look: 'clean', focal });
+await writeFile('page.pdf', writePdf([await encodePage(image, { jpeg: encodeJpeg })]));
 ```
 
 `uncrinkle()` takes anything shaped like a browser `ImageData`, so the same call works in a web page.
 
-**With a coding agent.** Copy [`skills/uncrinkle`](skills/uncrinkle) into your agent's skills folder, then ask it to scan a folder of photos.
+### With a coding agent
 
-## Looks
+Copy [`skills/uncrinkle`](skills/uncrinkle) into your agent's skills folder, then ask it to scan a folder of photos.
 
-| Look | What you get | Cookbook page above, 2.1 MB photo |
+## Four looks
+
+![The same recipe as a phone photo and in the four looks: clean, gray, black and white, and flattened only](https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/looks.png)
+
+| Look | What you get | PDF size, from a 2.1 MB photo |
 |---|---|---|
 | `clean` | White paper, ink and pictures keep their colour | 518 KB |
 | `gray` | The same without colour. Best for text recognition | 467 KB |
@@ -66,9 +105,25 @@ I rendered 24 photos of pages with known text: tilted, curled, shadowed, on wood
 
 These are rendered photos, so real ones will vary. [`bench/`](bench) has the scripts to repeat it.
 
-On two real photos of a curled cookbook, the raw photos score 58% and 69%, and `--look gray` scores about 99% on both. [page_dewarp](https://github.com/mzucker/page_dewarp) scores 99% on both too. It is excellent at curved book text, and uncrinkle adds page finding, colour, shadows, pages without text and a browser version.
+On two real photos of a curled cookbook, the raw photos score 58% and 69%, and `--look gray` scores about 99% on both.
 
 An 8 megapixel photo takes about 3 seconds on a two-core machine, and a 48 megapixel one about 7.
+
+## How it compares
+
+Two well-known open source tools each solve part of this problem:
+
+| | uncrinkle | [page_dewarp](https://github.com/mzucker/page_dewarp) | [noteshrink](https://github.com/mzucker/noteshrink) |
+|---|:---:|:---:|:---:|
+| Finds the page in the photo | Yes | No | No |
+| Corrects the camera angle | Yes | Yes | No |
+| Flattens curled pages | Yes | Yes, from the lines of text | No |
+| Works on pages without much text | Yes | No | Yes |
+| Keeps ink colours | Yes | No | Yes |
+| Runs in a browser | Yes | No | No |
+| Needs | A browser, or Node.js | Python, OpenCV, SciPy | Python, SciPy, ImageMagick |
+
+page_dewarp is excellent at curved book text: it also scores 99% on the two cookbook photos.
 
 ## How it works
 
@@ -91,6 +146,32 @@ It is plain JavaScript in [`src/`](src), about 1,300 lines. The command line ver
 
 If it picks the wrong edges, press **Move corners** and drag them, or pass `--corners`.
 
+## Questions
+
+### How do I turn a phone photo into a PDF without uploading it?
+
+Open [the web app](https://aijacob.github.io/uncrinkle/), choose your photos and press Save PDF. The work is done by your own browser. The page has a security policy that blocks it from sending data anywhere, and a saved copy works with no internet.
+
+### How do I remove a shadow from a photo of a document?
+
+Add the photo and leave the look on Clean. uncrinkle works out how bright blank paper should be at every point of the page and evens it out, so shadows and yellow light go while pen colours stay.
+
+### Can it flatten a curved book page?
+
+Yes. It follows the bent edges of the page and the lines of writing, then rolls the page out flat. Photograph one page at a time. Sharp creases stay visible.
+
+### Is it a free CamScanner alternative?
+
+For turning photos into clean PDFs, yes. There is no account, watermark, page limit or subscription. It does not have cloud storage, signing or text recognition.
+
+### Does it help text recognition (OCR)?
+
+Yes. On 24 rendered test photos, Tesseract read 29% of the words from the raw photo and 99.8% after uncrinkle. It does not add a text layer itself, so pair it with a tool such as [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF).
+
+### Which photos does it open?
+
+JPEG, PNG and WebP, and HEIC in Safari. The command line version reads JPEG and PNG.
+
 ## Contributing
 
 A photo it gets wrong is the most useful thing you can send. [Open an issue](https://github.com/aijacob/uncrinkle/issues) and attach it, as long as it has nothing private on it.
@@ -98,11 +179,11 @@ A photo it gets wrong is the most useful thing you can send. [Open an issue](htt
 ```bash
 npm install
 npm test
-npm run build   # writes docs/index.html
+npm run build:page   # writes docs/index.html
 ```
 
 ## Credits
 
 Matt Zucker's write-ups on [page dewarping](https://mzucker.github.io/2016/08/15/page-dewarping.html) and [cleaning up notes](https://mzucker.github.io/2016/09/20/noteshrink.html) showed how far simple maths can go. The code here is written from scratch. The cookbook photo is his, under the MIT licence. The typeface is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), under the Open Font License.
 
-MIT licence. Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
+[MIT licence](LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
