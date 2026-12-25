@@ -69,3 +69,4 @@ export function finish(flat, look = 'clean') {
   return flat;
 }
 export { encodePage, writePdf, writePng } from './pdf.js';
+export { crop } from './crop.js';

@@ -39,7 +39,7 @@
 
 ### In the browser
 
-Open **[aijacob.github.io/uncrinkle](https://aijacob.github.io/uncrinkle/)** on a phone or computer, add your photos and press Save PDF. To keep a copy that works offline, download [`docs/index.html`](https://github.com/aijacob/uncrinkle/blob/main/docs/index.html) and double-click it.
+Open **[aijacob.github.io/uncrinkle](https://aijacob.github.io/uncrinkle/)** on a phone or computer, add your photos and press Save PDF. Press **Crop** to trim a page by hand: drag any of its four sides or corners. To keep a copy that works offline, download [`docs/index.html`](https://github.com/aijacob/uncrinkle/blob/main/docs/index.html) and double-click it.
 
 ### In a terminal
 
@@ -139,7 +139,7 @@ It is plain JavaScript in [`src/`](https://github.com/aijacob/uncrinkle/tree/mai
 - **Always know which way is up.** Upside-down pages are turned for English and languages with a similar mix of tall letters. For others it leaves the page alone: press Turn, or use `--turn 180`.
 - **Open HEIC in every browser.** Safari can. The command line reads JPEG and PNG.
 
-If it picks the wrong edges, press **Move corners** and drag them, or pass `--corners`.
+If it picks the wrong edges, press **Move corners** and drag the sides and corners into place, or pass `--corners`.
 
 ## Questions
 

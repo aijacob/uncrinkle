@@ -29,7 +29,7 @@ export function createStage(canvas) {
     const r = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(canvas.clientWidth * r); canvas.height = Math.round(canvas.clientHeight * r);
     const P = fit(cur.pw, cur.ph); cur.box = P;
     counts[0] = load(0, grid(2, (x, y) => [P.x + x * P.w, P.y + y * P.h, P.x + x * P.w, P.y + y * P.h, x, y, x, y]));
-    if (cur.mesh) { const S = fit(1, cur.aspect), m = cur.mesh; counts[1] = load(2, grid(m.n, (x, y, k) => { const a = m.xs[k] / (cur.iw - 1), b = m.ys[k] / (cur.ih - 1); return [P.x + a * P.w, P.y + b * P.h, S.x + x * S.w, S.y + y * S.h, a, b, x, y]; })); }
+    if (cur.mesh) { const S = cur.sheet = fit(1, cur.aspect, cur.pad), m = cur.mesh; counts[1] = load(2, grid(m.n, (x, y, k) => { const a = m.xs[k] / (cur.iw - 1), b = m.ys[k] / (cur.ih - 1); return [P.x + a * P.w, P.y + b * P.h, S.x + x * S.w, S.y + y * S.h, a, b, x, y]; })); }
   };
   const bind = k => { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[k]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufs[k + 1]); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 2, gl.FLOAT, false, 32, i * 8); } };
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
@@ -47,14 +47,14 @@ export function createStage(canvas) {
   };
   return {
     /** photo: anything drawable, iw/ih: photo size the mesh refers to, scan: canvas or null while working */
-    show({ photo, iw, ih, scan, mesh, aspect }) {
+    show({ photo, iw, ih, scan, mesh, aspect, pad }) {
       if (cur) { gl.deleteTexture(cur.photo); if (cur.scan) gl.deleteTexture(cur.scan); }
-      cur = { photo: tex(photo), pw: photo.width, ph: photo.height, iw, ih, scan: scan && tex(scan), mesh: scan && mesh, aspect };
+      cur = { photo: tex(photo), pw: photo.width, ph: photo.height, iw, ih, scan: scan && tex(scan), mesh: scan && mesh, aspect, pad };
       layout(); draw();
     },
     clear() { cur = null; draw(); },
     set(v) { t = v; draw(); }, get t() { return t; },
     resize() { layout(); draw(); },
-    get photoBox() { return cur && cur.box; },
+    get photoBox() { return cur && cur.box; }, get sheetBox() { return cur && cur.sheet; },
   };
 }

@@ -42,7 +42,7 @@
   <section id="desk" aria-label="Page">
     <div class="stagewrap" id="stagewrap">
       <canvas id="stage" role="img" aria-label="Preview of the page"></canvas>
-      <svg id="corners" hidden aria-label="Page corners"></svg>
+      <svg id="corners" hidden aria-label="Page edges"></svg>
       <canvas id="loupe" width="132" height="132" hidden></canvas>
       <div id="busy" role="status" hidden></div>
     </div>
@@ -50,6 +50,10 @@
       <label for="t">Photo</label>
       <input id="t" type="range" min="0" max="1000" value="0" aria-label="Move from photo to flat scan">
       <label for="t">Scan</label>
+    </div>
+    <div id="editbar" hidden>
+      <button id="reset" type="button"></button>
+      <button id="done" class="primary" type="button">Done</button>
     </div>
     <p id="caption" class="quiet"></p>
   </section>
@@ -65,11 +69,11 @@
     <button id="all" type="button" hidden>Use this look on every page</button>
     <div class="tools">
       <button id="turn" type="button">Turn</button>
+      <button id="crop" type="button" aria-pressed="false">Crop</button>
       <button id="fix" type="button" aria-pressed="false">Move corners</button>
-      <button id="auto" type="button" hidden>Find corners again</button>
+      <button id="remove" type="button">Remove page</button>
       <button id="earlier" type="button">Move earlier</button>
       <button id="later" type="button">Move later</button>
-      <button id="remove" type="button">Remove page</button>
     </div>
   </section>
 

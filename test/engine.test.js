@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { uncrinkle, findPage, LOOKS, encodePage, writePdf, writePng } from '../src/index.js';
+import { uncrinkle, findPage, LOOKS, crop, encodePage, writePdf, writePng } from '../src/index.js';
 import { orient, readExif, focalPixels } from '../src/exif.js';
 import { snapAspect, homography } from '../src/flatten.js';
 import { paperSize } from '../src/pdf.js';
+import { cropBox, cropMesh, turnCrop } from '../src/crop.js';
 import { decodePng } from '../src/node-image.js';
 import { photo, make } from '../support/photos.js';
 
@@ -98,4 +99,28 @@ test('photo orientation: all eight cases', () => {
 test('broken photo data is ignored', () => {
   assert.deepEqual(readExif(new Uint8Array([0xff, 0xd8, 0xff, 0xe1, 0, 40, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x49, 0x49, 9, 9, 9, 9])), { orientation: 1, focal35: 0 });
   assert.equal(focalPixels(0, 100, 100), 0);
+});
+
+test('a crop cuts each side by its own amount, in every look', () => {
+  for (const look of ['clean', 'bw']) {
+    const { image } = uncrinkle(shadow, { look }), out = crop(image, [0.1, 0.2, 0.3, 0.05]), b = cropBox(image.width, image.height, [0.1, 0.2, 0.3, 0.05]);
+    assert.ok(Math.abs(out.width / image.width - 0.75) < 0.002 && Math.abs(out.height / image.height - 0.6) < 0.002);
+    for (const [x, y] of [[0, 0], [out.width - 1, 0], [out.width >> 1, out.height >> 1], [0, out.height - 1], [out.width - 1, out.height - 1]]) {
+      const i = (y * out.width + x) * 4, j = ((y + b.y) * image.width + x + b.x) * 4;
+      assert.deepEqual([...out.data.slice(i, i + 4)], [...image.data.slice(j, j + 4)]);
+      if (look === 'bw') assert.equal(out.ink.data[i / 4], image.ink.data[j / 4]);
+    }
+  }
+  const { image } = uncrinkle(shadow); assert.equal(crop(image, null), image); assert.equal(crop(image, [0, 0, 0, 0]), image);
+});
+test('a cropped page keeps its size on paper', async () => {
+  const { image } = uncrinkle(shadow, { look: 'bw' }), half = crop(image, [0, 0, 0.5, 0]);
+  const pdf = Buffer.from(writePdf([await encodePage(half)])).toString('latin1'), [, w, h] = pdf.match(/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/);
+  assert.ok(Math.abs(w - 595.28) < 0.1 && Math.abs(h - 420.9) < 1, `${w} x ${h}`);
+});
+test('a crop turns with the page, and its preview follows', () => {
+  assert.deepEqual(turnCrop([1, 2, 3, 4]), [4, 1, 2, 3]);
+  const n = 41, xs = new Float32Array(n * n), ys = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { xs[j * n + i] = i * 10; ys[j * n + i] = j * 20; }
+  const m = cropMesh({ xs, ys, n }, [0.1, 0.2, 0.3, 0.05]);
+  for (const [k, x, y] of [[0, 20, 80], [n - 1, 320, 80], [n * n - 1, 320, 560]]) assert.ok(Math.abs(m.xs[k] - x) < 0.01 && Math.abs(m.ys[k] - y) < 0.01);
 });

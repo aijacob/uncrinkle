@@ -1,4 +1,4 @@
-import { plan, flatten, finish, encodePage, writePng } from '../src/index.js';
+import { plan, flatten, finish, crop, encodePage, writePng } from '../src/index.js';
 
 // Keep the flattened pages of the last few photos so that changing the look is quick
 const kept = new Map();
@@ -16,7 +16,7 @@ self.onmessage = async ({ data: m }) => {
     if (m.type === 'png') {
       const k = kept.get(m.page);
       if (!k) return self.postMessage({ job: m.job, stale: true });
-      const bytes = await writePng(finish(copy(k.flat), m.look));
+      const bytes = await writePng(crop(finish(copy(k.flat), m.look), m.crop));
       return self.postMessage({ job: m.job, bytes }, [bytes.buffer]);
     }
     let k = m.image ? null : kept.get(m.page);
@@ -27,7 +27,7 @@ self.onmessage = async ({ data: m }) => {
     }
     keep(m.page, k);
     const image = finish(copy(k.flat), m.look);
-    const page = await encodePage(image, { jpeg: typeof OffscreenCanvas === 'undefined' ? null : jpeg });
+    const page = await encodePage(crop(image, m.crop), { jpeg: typeof OffscreenCanvas === 'undefined' ? null : jpeg });
     self.postMessage({ job: m.job, page, image: { data: image.data, width: image.width, height: image.height }, info: k.info, mesh: k.mesh, aspect: k.aspect }, [image.data.buffer]);
   } catch (e) { self.postMessage({ job: m.job, error: String(e && e.message || e) }); }
 };
