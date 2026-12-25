@@ -14,6 +14,7 @@ Needs Node.js 22 or newer. Reads JPEG and PNG. Never changes the original photos
 2. Pick a look: `clean` (default), `gray` (best before text recognition), `bw` (smallest), `photo` (flatten only).
 3. Add `--json` and read the result for each file:
    - `pageFound: false` means the whole photo was used. Look at the photo. If a page is visible, find its corners in pixels and rerun with `--corners "x,y x,y x,y x,y"`, clockwise from top left.
+   - To trim edges off the flat page, add `--crop top,right,bottom,left` in percent, for example `--crop 5,0,10,0`.
    - `turned` is how far it was rotated. If the result is sideways or upside down, rerun with `--turn 90`, `180` or `270`.
 4. Look at the output before saying it is done. For text recognition use `--png --look gray`.
 

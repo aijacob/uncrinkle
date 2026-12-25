@@ -1,9 +1,6 @@
 <h1 align="center">
   <a href="https://aijacob.github.io/uncrinkle/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo-dark.svg">
-      <img src="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo.svg" alt="uncrinkle: turn phone photos into clean, flat PDF scans" width="380">
-    </picture>
+    <img src="https://raw.githubusercontent.com/aijacob/uncrinkle/main/assets/logo.svg" alt="uncrinkle: turn phone photos into clean, flat PDF scans" width="380">
   </a>
 </h1>
 
@@ -50,6 +47,7 @@ npx uncrinkle page.jpg                   # makes page.pdf
 npx uncrinkle 1.jpg 2.jpg -o notes.pdf   # several photos, one PDF
 npx uncrinkle ./receipts --separate      # one PDF for each photo in a folder
 npx uncrinkle page.jpg --look bw         # black and white, smallest file
+npx uncrinkle page.jpg --crop 5,0,10,0   # cut 5% off the top and 10% off the bottom
 ```
 
 `npx uncrinkle --help` lists the rest. Your photos are never changed, and existing files are kept unless you add `--force`.
