@@ -1,0 +1,22 @@
+{
+  "name": "uncrinkle",
+  "version": "1.0.0",
+  "description": "Turn a phone photo of paper into a flat, clean, tiny PDF. Finds the page, flattens curled sheets, removes shadows. Runs on your device, in the browser or the terminal.",
+  "type": "module",
+  "bin": { "uncrinkle": "bin/uncrinkle.js" },
+  "exports": { ".": "./src/index.js", "./node": "./src/node-image.js" },
+  "files": ["src", "bin", "skills", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  },
+  "engines": { "node": ">=22" },
+  "keywords": ["document-scanner", "scanner", "scan", "photo-to-pdf", "dewarp", "dewarping", "page-dewarp", "perspective-correction", "shadow-removal", "camscanner-alternative", "noteshrink", "deskew", "image-processing", "computer-vision", "pdf", "ccitt-g4", "ocr-preprocessing", "receipts", "notes", "privacy", "offline", "cli", "agent-skill"],
+  "author": "Athul Iyju Jacob <aijacob@oldport.ae> (https://athuliyjujacob.com)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/aijacob/uncrinkle.git" },
+  "bugs": "https://github.com/aijacob/uncrinkle/issues",
+  "homepage": "https://aijacob.github.io/uncrinkle/",
+  "dependencies": { "jpeg-js": "^0.4.4" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
