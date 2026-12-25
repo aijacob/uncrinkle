@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/aijacob/uncrinkle/actions/workflows/test.yml"><img src="https://github.com/aijacob/uncrinkle/actions/workflows/test.yml/badge.svg?branch=main" alt="Test status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f5a4d" alt="MIT licence"></a>
+  <a href="https://www.npmjs.com/package/uncrinkle"><img src="https://img.shields.io/npm/v/uncrinkle?color=1f5a4d" alt="npm version"></a>
+  <a href="https://github.com/aijacob/uncrinkle/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f5a4d" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/uploads-none-1f5a4d" alt="Nothing is uploaded">
   <img src="https://img.shields.io/badge/web_app-one_HTML_file-1f5a4d" alt="The web app is one HTML file">
 </p>
@@ -38,31 +39,25 @@
 
 ### In the browser
 
-Open **[aijacob.github.io/uncrinkle](https://aijacob.github.io/uncrinkle/)** on a phone or computer, add your photos and press Save PDF. To keep a copy that works offline, download [`docs/index.html`](docs/index.html) and double-click it.
+Open **[aijacob.github.io/uncrinkle](https://aijacob.github.io/uncrinkle/)** on a phone or computer, add your photos and press Save PDF. To keep a copy that works offline, download [`docs/index.html`](https://github.com/aijacob/uncrinkle/blob/main/docs/index.html) and double-click it.
 
 ### In a terminal
 
-Needs [Node.js](https://nodejs.org) 22 or newer. Install it once:
+Needs [Node.js](https://nodejs.org) 22 or newer. There is nothing to install first.
 
 ```bash
-npm install -g github:aijacob/uncrinkle
+npx uncrinkle page.jpg                   # makes page.pdf
+npx uncrinkle 1.jpg 2.jpg -o notes.pdf   # several photos, one PDF
+npx uncrinkle ./receipts --separate      # one PDF for each photo in a folder
+npx uncrinkle page.jpg --look bw         # black and white, smallest file
 ```
 
-Then:
-
-```bash
-uncrinkle page.jpg                   # makes page.pdf
-uncrinkle 1.jpg 2.jpg -o notes.pdf   # several photos, one PDF
-uncrinkle ./receipts --separate      # one PDF for each photo in a folder
-uncrinkle page.jpg --look bw         # black and white, smallest file
-```
-
-`uncrinkle --help` lists the rest. Your photos are never changed, and existing files are kept unless you add `--force`.
+`npx uncrinkle --help` lists the rest. Your photos are never changed, and existing files are kept unless you add `--force`.
 
 ### In your code
 
 ```bash
-npm install github:aijacob/uncrinkle
+npm install uncrinkle
 ```
 
 ```js
@@ -79,7 +74,7 @@ await writeFile('page.pdf', writePdf([await encodePage(image, { jpeg: encodeJpeg
 
 ### With a coding agent
 
-Copy [`skills/uncrinkle`](skills/uncrinkle) into your agent's skills folder, then ask it to scan a folder of photos.
+Copy [`skills/uncrinkle`](https://github.com/aijacob/uncrinkle/tree/main/skills/uncrinkle) into your agent's skills folder, then ask it to scan a folder of photos.
 
 ## Four looks
 
@@ -103,7 +98,7 @@ I rendered 24 photos of pages with known text: tilted, curled, shadowed, on wood
 | After `uncrinkle --look gray` | 99.9% |
 | After `uncrinkle --look bw` | 99.7% |
 
-These are rendered photos, so real ones will vary. [`bench/`](bench) has the scripts to repeat it.
+These are rendered photos, so real ones will vary. [`bench/`](https://github.com/aijacob/uncrinkle/tree/main/bench) has the scripts to repeat it.
 
 On two real photos of a curled cookbook, the raw photos score 58% and 69%, and `--look gray` scores about 99% on both.
 
@@ -134,7 +129,7 @@ page_dewarp is excellent at curved book text: it also scores 99% on the two cook
 5. **Even out the light.** It estimates how blank paper would look at every point and divides that away, which removes shadows and yellow light but keeps pen colours and pictures.
 6. **Pack it small.** Black and white pages use fax compression, most others a 16-colour palette, and pages with pictures use JPEG.
 
-It is plain JavaScript in [`src/`](src), about 1,300 lines. The command line version has one dependency, to read JPEG files.
+It is plain JavaScript in [`src/`](https://github.com/aijacob/uncrinkle/tree/main/src), about 1,300 lines. The command line version has one dependency, to read JPEG files.
 
 ## What it won't do
 
@@ -186,4 +181,4 @@ npm run build:page   # writes docs/index.html
 
 Matt Zucker's write-ups on [page dewarping](https://mzucker.github.io/2016/08/15/page-dewarping.html) and [cleaning up notes](https://mzucker.github.io/2016/09/20/noteshrink.html) showed how far simple maths can go. The code here is written from scratch. The cookbook photo is his, under the MIT licence. The typeface is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), under the Open Font License.
 
-[MIT licence](LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
+[MIT licence](https://github.com/aijacob/uncrinkle/blob/main/LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
