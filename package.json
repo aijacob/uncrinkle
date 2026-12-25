@@ -1,6 +1,6 @@
 {
   "name": "uncrinkle",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn phone photos of paper into clean, flat PDF scans. Finds the page, flattens curled sheets, removes shadows. Runs on your device, in the browser or the terminal.",
   "type": "module",
   "bin": {

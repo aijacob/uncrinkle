@@ -31,5 +31,10 @@ test('separate PNGs into a new folder', () => {
 });
 test('clear messages for wrong use', () => {
   const d = setup('a.jpg'), a = join(d, 'a.jpg'); mkdirSync(join(d, 'empty'));
-  for (const [args, msg] of [[[join(d, 'nope.jpg')], /cannot find/], [[a, '--look', 'shiny'], /unknown look/], [[a, '--turn', '45'], /--turn takes/], [[a, '--corners', '1,2'], /four x,y pairs/], [[a, '--wat'], /--help/], [[join(d, 'empty')], /no JPEG or PNG/]]) { const r = run(...args); assert.equal(r.status, 2); assert.match(r.stderr, msg); assert.doesNotMatch(r.stderr, /at .*\.js:\d+/); }
+  for (const [args, msg] of [[[join(d, 'nope.jpg')], /cannot find/], [[a, '--look', 'shiny'], /unknown look/], [[a, '--turn', '45'], /--turn takes/], [[a, '--corners', '1,2'], /four x,y pairs/], [[a, '--crop', '1,2'], /top, right, bottom and left/], [[a, '--crop', '60,0,60,0'], /top, right, bottom and left/], [[a, '--wat'], /--help/], [[join(d, 'empty')], /no JPEG or PNG/]]) { const r = run(...args); assert.equal(r.status, 2); assert.match(r.stderr, msg); assert.doesNotMatch(r.stderr, /at .*\.js:\d+/); }
+});
+test('--crop trims the page', () => {
+  const d = setup('a.jpg'), a = join(d, 'a.jpg'), size = (...x) => { const r = run(a, '--json', '--force', ...x); assert.equal(r.status, 0, r.stderr); return JSON.stringify(JSON.parse(r.stdout)).match(/"(?:to|size|result|pixels)":\[(\d+),(\d+)\]/)?.slice(1).map(Number); };
+  const [w, h] = size(), [cw, ch] = size('--crop', '10,20,30,0'), [sw, sh] = size('--crop', '5%');
+  assert.ok(Math.abs(cw / w - 0.8) < 0.003 && Math.abs(ch / h - 0.6) < 0.003 && Math.abs(sw / w - 0.9) < 0.003 && Math.abs(sh / h - 0.9) < 0.003);
 });

@@ -19,6 +19,7 @@ Options
       --separate              one PDF for each photo
       --turn <0|90|180|270>   turn clockwise. Default: work it out from the writing
       --corners <x,y x,y ..>  four page corners in photo pixels, from top left, clockwise
+      --crop <t,r,b,l>        percent to cut off the top, right, bottom and left. One number does all four
       --no-straighten         leave bent lines of writing alone
       --max <pixels>          longest side of the result (default 3508, A4 at 300 dpi)
       --title <text>          title stored in the PDF
@@ -36,7 +37,7 @@ let args;
 try {
   args = parseArgs({ allowPositionals: true, options: {
     out: { type: 'string', short: 'o' }, look: { type: 'string', short: 'l', default: 'clean' }, png: { type: 'boolean' }, separate: { type: 'boolean' },
-    turn: { type: 'string' }, corners: { type: 'string' }, 'no-straighten': { type: 'boolean' }, max: { type: 'string' }, title: { type: 'string' },
+    turn: { type: 'string' }, corners: { type: 'string' }, crop: { type: 'string' }, 'no-straighten': { type: 'boolean' }, max: { type: 'string' }, title: { type: 'string' },
     force: { type: 'boolean' }, json: { type: 'boolean' }, version: { type: 'boolean', short: 'v' }, help: { type: 'boolean', short: 'h' } } });
 } catch (e) { fail(`${e.message.split('. ')[0]}. Try uncrinkle --help`); }
 const { values: o, positionals } = args;
@@ -52,6 +53,12 @@ if (o.corners) {
   const n = o.corners.trim().split(/[\s,]+/).map(Number);
   if (n.length !== 8 || n.some(v => !Number.isFinite(v))) fail('--corners needs four x,y pairs, for example "120,80 900,95 940,1300 90,1280"');
   options.corners = [0, 2, 4, 6].map(i => [n[i], n[i + 1]]);
+}
+if (o.crop !== undefined) {
+  let n = o.crop.trim().split(/[\s,]+/).map(v => v === '' ? NaN : Number(v.replace(/%$/, '')) / 100);
+  if (n.length === 1) n = [n[0], n[0], n[0], n[0]];
+  if (n.length !== 4 || n.some(v => !(v >= 0)) || n[0] + n[2] > 0.96 || n[1] + n[3] > 0.96) fail('--crop takes the percent to cut off the top, right, bottom and left, for example "5,0,10,0"');
+  options.crop = n;
 }
 
 // Collect photos. Page 2 comes before page 10.

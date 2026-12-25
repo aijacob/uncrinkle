@@ -35,4 +35,5 @@ d = ''
 for p in polys: d += 'M' + 'L'.join(f'{a:.0f} {-b:.0f}' for a, b in (fold(*q) for q in p)) + 'Z'
 box = f'-20 -840 {W + 30:.0f} 960'
 def svg(fill): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" role="img" aria-label="uncrinkle"><path fill="{fill}" d="{d}"/></svg>\n'
-open('assets/logo.svg', 'w').write(svg('#14231e')); open('assets/logo-dark.svg', 'w').write(svg('#f3f8f5')); open('web/logo.svg', 'w').write(svg('currentColor'))
+# This green reads on white and on near black, so every site can show the same file
+open('assets/logo.svg', 'w').write(svg('#2f8f78')); open('web/logo.svg', 'w').write(svg('currentColor'))

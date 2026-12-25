@@ -5,7 +5,7 @@ import { uncrinkle, encodePage, writePng } from './index.js';
 
 export async function processFile(file, o) {
   const { img, focal } = decodeImage(readFileSync(file));
-  const { image, info } = uncrinkle(img, { look: o.look, focal, corners: o.corners, straighten: o.straighten, turn: o.turn, maxSide: o.maxSide });
+  const { image, info } = uncrinkle(img, { look: o.look, focal, corners: o.corners, crop: o.crop, straighten: o.straighten, turn: o.turn, maxSide: o.maxSide });
   const page = o.png ? null : await encodePage(image, { jpeg: encodeJpeg });
   return { page, png: o.png ? await writePng(image) : null, info, from: [img.width, img.height], to: [image.width, image.height] };
 }

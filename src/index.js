@@ -3,6 +3,7 @@ import { wholeMap, quadMap, curlMap, turnMap, meshOf, mapSize, render } from './
 import { letters, lines, levelLines, uprightVotes } from './text.js';
 export { findPage };
 import { cleanLight, toInk } from './light.js';
+import { crop } from './crop.js';
 
 const MAX_SIDE = 3508; // A4 at 300 dpi
 
@@ -51,11 +52,12 @@ export function flatten(img, map, maxSide = MAX_SIDE) {
 
 export const LOOKS = ['clean', 'gray', 'bw', 'photo'];
 
-/** The whole job: photo in, flat clean page out. Returns { image, info, map }. */
+/** The whole job: photo in, flat clean page out. Returns { image, info, map }.
+ * options.crop: how much to cut off the [top, right, bottom, left] of the flat page, as shares from 0 to 1. */
 export function uncrinkle(img, options = {}) {
   const { look = 'clean', maxSide } = options;
   const { map, info } = plan(img, options);
-  return { image: finish(flatten(img, map, maxSide), look), info, map };
+  return { image: crop(finish(flatten(img, map, maxSide), look), options.crop), info, map };
 }
 
 /** Apply a look to a flat page. 'photo' leaves the colours alone. */
@@ -69,4 +71,4 @@ export function finish(flat, look = 'clean') {
   return flat;
 }
 export { encodePage, writePdf, writePng } from './pdf.js';
-export { crop } from './crop.js';
+export { crop };
