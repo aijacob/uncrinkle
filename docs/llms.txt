@@ -23,6 +23,10 @@ Add the photo and leave the look on Clean. uncrinkle works out how bright blank 
 
 Yes. It follows the bent edges of the page and the lines of writing, then rolls the page out flat. Photograph one page at a time. Sharp creases stay visible.
 
+### Can I crop a page by hand?
+
+Yes. In the web app, press Crop and drag any of the four sides or corners. The cropped page keeps its real size in the PDF.
+
 ### Is it a free CamScanner alternative?
 
 For turning photos into clean PDFs, yes. There is no account, watermark, page limit or subscription. It does not have cloud storage, signing or text recognition.

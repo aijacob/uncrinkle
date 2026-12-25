@@ -125,7 +125,7 @@ export function faxG4(ink, w, h) {
  * Encode one finished page. `jpeg(image, quality)` returns JPEG bytes and is only used for pages with pictures.
  */
 export async function encodePage(img, { jpeg, quality = 78 } = {}) {
-  const { width: w, height: h } = img, base = { width: w, height: h };
+  const { width: w, height: h } = img, base = { width: w, height: h, ...(img.paper && { paper: img.paper }) };
   if (img.ink) {
     const data = faxG4(img.ink.data, w, h);
     return { ...base, kind: 'fax', data, dict: `/ColorSpace /DeviceGray /BitsPerComponent 1 /Filter /CCITTFaxDecode /DecodeParms << /K -1 /Columns ${w} /Rows ${h} >>` };
@@ -168,7 +168,7 @@ export function writePdf(pages, { title = '' } = {}) {
   obj(2, `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => `${4 + i * 3} 0 R`).join(' ')}] >>`);
   obj(3, `<< /Producer (uncrinkle)${title ? ` /Title ${escapeText(title)}` : ''} >>`);
   pages.forEach((p, i) => {
-    const id = 4 + i * 3, [w, h] = paperSize(p.width, p.height).map(v => Math.round(v * 100) / 100), draw = `q ${w} 0 0 ${h} 0 0 cm /P Do Q`;
+    const id = 4 + i * 3, [w, h] = (p.paper || paperSize(p.width, p.height)).map(v => Math.round(v * 100) / 100), draw = `q ${w} 0 0 ${h} 0 0 cm /P Do Q`;
     obj(id, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Contents ${id + 1} 0 R /Resources << /XObject << /P ${id + 2} 0 R >> >> >>`);
     obj(id + 1, `<< /Length ${draw.length} >>`, enc.encode(draw));
     obj(id + 2, `<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} ${p.dict} /Length ${p.data.length} >>`, p.data);
