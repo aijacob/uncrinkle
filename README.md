@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/uncrinkle/actions/workflows/test.yml"><img src="https://github.com/aijacob/uncrinkle/actions/workflows/test.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://www.npmjs.com/package/uncrinkle"><img src="https://img.shields.io/npm/v/uncrinkle?color=1f5a4d" alt="npm version"></a>
-  <a href="https://github.com/aijacob/uncrinkle/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f5a4d" alt="MIT licence"></a>
+  <a href="https://github.com/aijacob/uncrinkle/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-1f5a4d" alt="Apache 2.0 licence"></a>
   <img src="https://img.shields.io/badge/uploads-none-1f5a4d" alt="Nothing is uploaded">
   <img src="https://img.shields.io/badge/web_app-one_HTML_file-1f5a4d" alt="The web app is one HTML file">
 </p>
@@ -179,4 +179,10 @@ npm run build:page   # writes docs/index.html
 
 Matt Zucker's write-ups on [page dewarping](https://mzucker.github.io/2016/08/15/page-dewarping.html) and [cleaning up notes](https://mzucker.github.io/2016/09/20/noteshrink.html) showed how far simple maths can go. The code here is written from scratch. The cookbook photo is his, under the MIT licence. The typeface is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), under the Open Font License.
 
-[MIT licence](https://github.com/aijacob/uncrinkle/blob/main/LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
+[Apache 2.0 licence](https://github.com/aijacob/uncrinkle/blob/main/LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
+
+**Using uncrinkle in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/uncrinkle/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with uncrinkle](https://img.shields.io/badge/made_with-uncrinkle-1f5a4d)](https://github.com/aijacob/uncrinkle)
+```

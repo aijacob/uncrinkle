@@ -1,6 +1,6 @@
 # uncrinkle
 
-> Free, open source document scanner that turns phone photos of paper into flat, clean PDF scans on the user's own device. It finds the page, corrects perspective, flattens curled pages and removes shadows. No upload, no account. MIT licence. Made by Athul Iyju Jacob.
+> Free, open source document scanner that turns phone photos of paper into flat, clean PDF scans on the user's own device. It finds the page, corrects perspective, flattens curled pages and removes shadows. No upload, no account. Apache 2.0 licence. Made by Athul Iyju Jacob.
 
 - [Web app](https://aijacob.github.io/uncrinkle/): one HTML file, works offline once saved
 - [Source and README](https://github.com/aijacob/uncrinkle): command line, JavaScript library, results and limits
