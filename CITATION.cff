@@ -8,7 +8,7 @@ authors:
     website: https://athuliyjujacob.com
 version: 1.1.0
 date-released: 2026-12-25
-license: MIT
+license: Apache-2.0
 url: https://aijacob.github.io/uncrinkle/
 repository-code: https://github.com/aijacob/uncrinkle
 keywords: [document scanner, page dewarping, shadow removal, perspective correction, photo to PDF]
